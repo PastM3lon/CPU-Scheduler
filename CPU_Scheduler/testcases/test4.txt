@@ -1,0 +1,10 @@
+# Test Case 4: mixed workload with an idle gap and simultaneous arrivals.
+# P1 and P2 arrive at the same time. P5 arrives after the CPU has gone idle.
+# Several CPU-heavy jobs (burst > Q) compete in Tier 2 with different priorities.
+Q 2
+CS 1
+P1 0 6 3
+P2 0 2 1
+P3 1 8 2
+P4 2 5 1
+P5 30 3 2
