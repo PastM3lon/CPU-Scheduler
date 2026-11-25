@@ -10,6 +10,7 @@ public class Process {
     int remaining;
     int startTime = -1;
     int finishTime;
+    int tier2Entry = -1;
 
     int turnaround;
     int waiting;
@@ -40,6 +41,7 @@ public class Process {
         waiting = turnaround - burst;
         response = startTime - arrival;
     }
+
 
     public static String resultsTable(List<Process> list) {
         StringBuilder sb = new StringBuilder();
