@@ -12,6 +12,8 @@ public class Process {
     int finishTime;
     int tier2Entry = -1;
 
+    int effectivePriority;
+
     int turnaround;
     int waiting;
     int response;
@@ -22,6 +24,7 @@ public class Process {
         this.burst = burst;
         this.priority = priority;
         this.remaining = burst;
+        this.effectivePriority = priority;
     }
 
     public Process copy() {

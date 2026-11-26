@@ -35,6 +35,7 @@ public class ACSScheduler {
                 current = tier1.poll();
                 fromTier1 = true;
             } else if (!tier2.isEmpty()) {
+                log.append(AgingManager.describeAging(tier2, time)); 
                 current = pickFromTier2();
                 tier2.remove(current);
                 fromTier1 = false;
@@ -99,12 +100,9 @@ public class ACSScheduler {
     }
 
     private Process pickFromTier2() {
-        Process best = tier2.get(0);
-        for (Process p : tier2) {
-            if (p.priority < best.priority) {
-                best = p;
-            }
-        }
-        return best;
-    }
+    return AgingManager.getHighestPriorityProcess(
+            tier2,
+            time
+    );
+}
 }
